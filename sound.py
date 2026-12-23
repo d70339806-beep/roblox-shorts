@@ -39,6 +39,13 @@ for k in range(int(m['total']/b)+1):
     for h in range(2):put(sw(hz(root_+24+mel[(k*2+h)%8]),hz(root_+24+mel[(k*2+h)%8]),b*.45,'sq',5),t+h*b/2,.085)
 env=np.ones(len(mu))
 for a,z in m['mute']:env[int(a*SR):int(z*SR)]=0
+VO=np.zeros(N+SR*4);duck=np.ones(len(mu));last=0
+if m.get('voice'):
+    from stimme.stimme import sprich
+    for t,w,x in m['voice']:
+        y=sprich(w,x);i=int(t*SR);VO[i:i+len(y)]+=y;e=t+len(y)/SR;duck[max(0,i-2000):i+len(y)+3000]=.3
+        print(f"{t:5.2f}-{e:5.2f} {w}: {x}",'  << UEBERLAPPT' if t<last-.02 else '','  << ZU LANG' if e>m['total']-.1 else '');last=e
+duck=np.convolve(duck,np.ones(2500)/2500,'same')
 env=np.convolve(env,np.ones(600)/600,'same')
-o=(mu*env*.62+fx)[:N];o[-int(.25*SR):]*=np.linspace(1,0,int(.25*SR));o=np.tanh(o*1.15);o/=np.abs(o).max()/.93
+o=(mu*env*duck*.62+fx*(.45+.55*duck)+VO*.95)[:N];o[-int(.25*SR):]*=np.linspace(1,0,int(.25*SR));o=np.tanh(o*1.15);o/=np.abs(o).max()/.93
 wavfile.write(root/f'out/{ep}.wav',SR,(np.stack([o,o],1)*32767).astype(np.int16))

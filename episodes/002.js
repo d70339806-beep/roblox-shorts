@@ -53,4 +53,6 @@ const EP={title:'Der verbotene Knopf',music:122,song:1,scenes:[{d:TE,mute:[T3+2.
   if(t>T3+.1&&t<T3+1.7)txt('RAKETENSTART!',W/2,350,124,'#ff4d5e',{k:back(seg(t,T3+.1,T3+.3))});
   b('Endlich Ruhe.','oma',T3+3.1,TQ-.1);
   if(t>TQ+.9){txt('Hättest DU',W/2,340,130,'#fff',{k:back(seg(t,TQ+.9,TQ+1.1))});txt('gedrückt?',W/2,490,150,'#ffd23f',{k:back(seg(t,TQ+1.05,TQ+1.3))})}
- }}]};
+ }}],
+ // Stimmen: [Sekunde, Rolle, Text]
+ voice:[[0.1, "erzaehler", "Drück niemals diesen Knopf!"], [2.35, "noob", "Nur einmal kurz!"], [3.5, "pro", "Nein!"], [5.5, "erzaehler", "Schwerkraft weg!"], [6.75, "oma", "Gut für die Hüfte!"], [9.2, "pro", "Ich repariere das."], [11.8, "erzaehler", "Riesenkopf!"], [12.75, "noob", "Ich seh normal aus, oder?"], [14.75, "oma", "Oh, ein Hocker!"], [17.6, "erzaehler", "Raketenstart!"], [20.25, "oma", "Endlich Ruhe."], [23.2, "erzaehler", "Hättest du gedrückt?"]]};

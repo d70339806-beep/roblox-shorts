@@ -38,4 +38,6 @@ const EP={title:'Findest du alle drei?',music:112,song:2,scenes:[{d:TE,mute:[F3-
   if(t>F2&&t<R3-.3)bubble('Wer hat gepetzt?!',PX,3.1,t-F2-.45,{z:PZ});
   if(t>F3+1.9&&t<Q)bubble('Ich steh hier seit\nSekunde 1!',SX,SOH+2.9,t-F3-1.95,{z:SZ});
   if(t>Q){txt('Oma gefunden?',W/2,340,124,'#ffd23f',{k:back(seg(t,Q,Q+.25))});txt('Ehrlich: JA oder NEIN',W/2,480,80,'#fff',{k:back(seg(t,Q+.5,Q+.7))});confetti(t-Q)}
- }}]};
+ }}],
+ // Stimmen: [Sekunde, Rolle, Text]
+ voice:[[0.1, "erzaehler", "Drei haben sich versteckt!"], [2.4, "erzaehler", "Wo ist der Noob?"], [5.8, "noob", "Ich bin unsichtbar!"], [7.7, "erzaehler", "Wo steckt der Pro?"], [11.3, "pro", "Wer hat gepetzt?"], [13.4, "erzaehler", "Und jetzt Oma. Schau genau hin!"], [20.6, "oma", "Ich steh hier seit Sekunde eins!"], [22.8, "erzaehler", "Oma gefunden? Ja oder nein?"]]};

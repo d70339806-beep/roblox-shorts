@@ -8,6 +8,14 @@ Bau-Code und fertige Videos für den YouTube-Kanal @omahatadmin. Kein offizielle
 3. `python3 render.py NNN` erzeugt `out/NNN.mp4` (1080x1920, 30 fps, mit Ton).
 4. Nach `videos/NNN.mp4` kopieren, hochladen.
 
+## Deutsche Stimmen (Pflicht)
+Jede Folge braucht gesprochene deutsche Stimmen. In der Episodendatei bei `EP` das Feld `voice:[[Sekunde, Rolle, Text], ...]` fuellen.
+- Rollen: `erzaehler`, `noob`, `pro`, `oma` (Klang in `stimme/stimme.py`).
+- Jede Sprechblase wird gesprochen, dazu Titel, wichtige Einblendungen und die Schlussfrage vom Erzaehler.
+- `sound.py` meldet `UEBERLAPPT` oder `ZU LANG`: dann Zeiten oder Texte anpassen, bis keine Meldung mehr kommt. Die Musik wird beim Sprechen automatisch leiser.
+- Woerter, die falsch klingen koennten (englische Begriffe), in `AUS` in `stimme/stimme.py` eindeutschen.
+- Die Stimme baut sich beim ersten Lauf selbst (gcc). Engine: SVOX Pico, Apache 2.0, siehe `stimme/pico/NOTICE`, Quelle github.com/ihuguet/picotts.
+
 ## Regeln
 - 20 bis 30 Sekunden, Gag ab Sekunde 2, am Ende eine Frage für die Kommentare.
 - Text zwischen y 230 und 700, rechts 120 px frei lassen.
