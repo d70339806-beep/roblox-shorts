@@ -18,3 +18,6 @@ Bau-Code und fertige Videos für den YouTube-Kanal @omahatadmin. Kein offizielle
 | Nr. | Titel | Idee |
 |---|---|---|
 | 001 | Noob vs. Pro vs. Oma | Lava-Parkour: Noob fällt dreimal, Pro verliert das WLAN, Oma fliegt mit Admin-Rechten |
+| 002 | Der verbotene Knopf | Ensemble-Szene: Schwerkraft weg, Riesenköpfe, Raketenstart; Oma hält den Knopf für einen Hocker |
+| 003 | Findest du alle drei? | Suchbild im Park mit Countdown; Oma ist die Statue und von Anfang an zu sehen |
+| 004 | Der Boden verschwindet | Kacheln fallen; Noob fliegt zuerst raus, federt zurück und gewinnt aus Versehen |

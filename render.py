@@ -6,7 +6,7 @@ root=pathlib.Path(__file__).parent.resolve();ep=sys.argv[1];out=root/'out';out.m
 JS='''()=>{let a=0;window.ST=EP.scenes.map(s=>{const r=a;a+=s.d;return r});window.TOTAL=a;
 window.frame=t=>{time=t;let i=ST.length-1;while(i&&t<ST[i])i--;g.setTransform(1,0,0,1,0,0);EP.scenes[i].draw(t-ST[i]);return cv.toDataURL('image/jpeg',.93)};
 const ev=[],mute=[];EP.scenes.forEach((s,i)=>{(s.sfx||[]).forEach(e=>ev.push([e[0]+ST[i],e[1]]));if(s.mute)mute.push(s.mute.map(v=>v+ST[i]))});
-return document.fonts.load('900 50px Poppins').then(()=>({total:TOTAL,ev,mute,bpm:EP.music,starts:ST}))}'''
+return document.fonts.load('900 50px Poppins').then(()=>({total:TOTAL,ev,mute,bpm:EP.music,song:EP.song||0,starts:ST}))}'''
 def page(p):
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1080,'height':1920});pg.on('pageerror',lambda e:print('JS',e))
     pg.goto((root/'page.html').as_uri());pg.add_script_tag(content=(root/'engine.js').read_text()+'\n'+(root/f'episodes/{ep}.js').read_text()+'\nwindow.EP=EP;')

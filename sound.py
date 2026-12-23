@@ -20,6 +20,7 @@ FX={'hit':lambda:.7*mix(sw(170,45,.28,'sin',5),.5*nz(.12,800,6000)),'pop':lambda
 'splash':lambda:.75*mix(nz(.7,200,3500,5),.6*sw(140,40,.4,'sin',4)),'lag':lambda:.4*mix(np.concatenate([np.tile(sw(233,233,.06,'sq',.5),6),sw(233,60,.6,'saw',2)]),.0*tt(.1)),
 'tick':lambda:.4*mix(nz(.05,2000,9000),sw(900,700,.05,'sin')),'heli':lambda:.5*heli(),'power':lambda:.28*seq([523,659,784,1047,1319],.075),'win':lambda:.32*mix(seq([523,523,523,698],.11),seq([330,330,330,440],.11),np.concatenate([np.zeros(int(.44*SR)),mix(sw(880,880,.9,'sq',4),sw(1047,1047,.9,'sq',4))])),
 'coin':lambda:.3*seq([988,1319],.09),'boom':lambda:.9*mix(nz(1,40,1200,5),sw(110,28,.9,'sin',4)),'buzz':lambda:.35*sw(140,130,.45,'saw',1),'magic':lambda:.25*seq([784,988,1175,1568,1976],.06,'sin')}
+FX.update({'boing':lambda:.4*mix(sw(180,620,.35,'sin',2),.4*sw(360,1240,.3,'sin',4)),'thud':lambda:.8*mix(sw(120,40,.25,'sin',5),.4*nz(.15,100,1500)),'rocket':lambda:.6*mix(nz(1.6,120,2500,2.5),.5*sw(120,900,1.4,'saw',2)),'crack':lambda:.55*mix(nz(.12,1500,8000),np.concatenate([np.zeros(int(.09*SR)),nz(.2,900,6000)])),'alarm':lambda:.25*seq([880,620]*3,.13)})
 fx=np.zeros(N+SR*4)
 for t,k in m['ev']:
     x=FX[k]();i=int(t*SR);fx[i:i+len(x)]+=x
@@ -28,7 +29,7 @@ b=60/m['bpm'];mu=np.zeros(N+SR*4)
 def put(x,t,g):i=int(t*SR);mu[i:i+len(x)]+=x[:max(0,len(mu)-i)]*g
 hz=lambda n:440*2**((n-69)/12)
 kick=sw(150,42,.22,'sin',5);clap=nz(.16,900,5000,6);hat=nz(.05,7000,15000,5)
-prog=[45,41,48,43];mel=[0,3,7,12,7,3,10,7]
+prog,mel=[([45,41,48,43],[0,3,7,12,7,3,10,7]),([48,43,45,41],[0,4,7,4,12,7,4,2]),([43,46,41,48],[12,7,3,7,0,7,10,3]),([41,48,43,45],[0,7,12,14,12,7,4,7])][m.get('song',0)%4]
 for k in range(int(m['total']/b)+1):
     t=k*b;root_=prog[(k//4)%4]
     put(kick,t,.75);
