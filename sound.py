@@ -1,0 +1,43 @@
+"""Musik + Effekte aus out/<ep>.json (eigene Synthese, lizenzfrei)"""
+import sys,json,pathlib,numpy as np
+from scipy.io import wavfile
+from scipy.signal import butter,sosfilt
+SR=44100;root=pathlib.Path(__file__).parent;ep=sys.argv[1];m=json.load(open(root/f'out/{ep}.json'))
+N=int(m['total']*SR);R=np.random.default_rng(int(''.join(filter(str.isdigit,ep)) or 1))
+tt=lambda d:np.arange(int(d*SR))/SR
+def sw(f0,f1,d,shape='sq',dec=6):
+    t=tt(d);f=f0*(f1/f0)**(t/d);p=np.cumsum(f)/SR
+    w={'sq':np.tanh(3*np.sin(2*np.pi*p)),'sin':np.sin(2*np.pi*p),'saw':2*(p%1)-1}[shape];return w*np.exp(-dec*t/d)*np.minimum(1,t/.004)
+def nz(d,lo,hi,dec=5):
+    x=sosfilt(butter(2,[lo,hi],'band',fs=SR,output='sos'),R.standard_normal(int(d*SR)));t=tt(d)[:len(x)];return x/np.abs(x).max()*np.exp(-dec*t/d)*np.minimum(1,t/.004)
+def seq(fs,d,shape='sq',g=1):return np.concatenate([sw(f,f,d,shape,3) for f in fs])*g
+def mix(*a):
+    o=np.zeros(max(map(len,a)));[o.__setitem__(slice(0,len(x)),o[:len(x)]+x) for x in a];return o
+def heli():
+    t=tt(3.0);e=np.minimum(1,t/.2)*np.clip((3-t)/.4,0,1);n=sosfilt(butter(2,[90,900],'band',fs=SR,output='sos'),R.standard_normal(len(t)));return n/np.abs(n).max()*(.35+.65*np.maximum(0,np.sin(2*np.pi*9*t))**2)*e
+FX={'hit':lambda:.7*mix(sw(170,45,.28,'sin',5),.5*nz(.12,800,6000)),'pop':lambda:.4*sw(420,950,.1,'sin',3),'whoosh':lambda:.45*nz(.45,400,5000,2)*np.sin(np.pi*tt(.45)/.45),
+'jump':lambda:.3*sw(260,720,.2),'flip':lambda:.28*mix(sw(300,1100,.32),.5*nz(.3,900,7000)),'fall':lambda:.32*sw(900,130,.5,'sq',1.5),
+'splash':lambda:.75*mix(nz(.7,200,3500,5),.6*sw(140,40,.4,'sin',4)),'lag':lambda:.4*mix(np.concatenate([np.tile(sw(233,233,.06,'sq',.5),6),sw(233,60,.6,'saw',2)]),.0*tt(.1)),
+'tick':lambda:.4*mix(nz(.05,2000,9000),sw(900,700,.05,'sin')),'heli':lambda:.5*heli(),'power':lambda:.28*seq([523,659,784,1047,1319],.075),'win':lambda:.32*mix(seq([523,523,523,698],.11),seq([330,330,330,440],.11),np.concatenate([np.zeros(int(.44*SR)),mix(sw(880,880,.9,'sq',4),sw(1047,1047,.9,'sq',4))])),
+'coin':lambda:.3*seq([988,1319],.09),'boom':lambda:.9*mix(nz(1,40,1200,5),sw(110,28,.9,'sin',4)),'buzz':lambda:.35*sw(140,130,.45,'saw',1),'magic':lambda:.25*seq([784,988,1175,1568,1976],.06,'sin')}
+fx=np.zeros(N+SR*4)
+for t,k in m['ev']:
+    x=FX[k]();i=int(t*SR);fx[i:i+len(x)]+=x
+# Musik
+b=60/m['bpm'];mu=np.zeros(N+SR*4)
+def put(x,t,g):i=int(t*SR);mu[i:i+len(x)]+=x[:max(0,len(mu)-i)]*g
+hz=lambda n:440*2**((n-69)/12)
+kick=sw(150,42,.22,'sin',5);clap=nz(.16,900,5000,6);hat=nz(.05,7000,15000,5)
+prog=[45,41,48,43];mel=[0,3,7,12,7,3,10,7]
+for k in range(int(m['total']/b)+1):
+    t=k*b;root_=prog[(k//4)%4]
+    put(kick,t,.75);
+    if k%2:put(clap,t,.4)
+    put(hat,t+b/2,.22)
+    for h in (0,.5,.75):put(sw(hz(root_-12 if h!=.5 else root_),hz(root_-12 if h!=.5 else root_),b*.4,'saw',3),t+h*b,.2)
+    for h in range(2):put(sw(hz(root_+24+mel[(k*2+h)%8]),hz(root_+24+mel[(k*2+h)%8]),b*.45,'sq',5),t+h*b/2,.085)
+env=np.ones(len(mu))
+for a,z in m['mute']:env[int(a*SR):int(z*SR)]=0
+env=np.convolve(env,np.ones(600)/600,'same')
+o=(mu*env*.62+fx)[:N];o[-int(.25*SR):]*=np.linspace(1,0,int(.25*SR));o=np.tanh(o*1.15);o/=np.abs(o).max()/.93
+wavfile.write(root/f'out/{ep}.wav',SR,(np.stack([o,o],1)*32767).astype(np.int16))
