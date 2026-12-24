@@ -18,7 +18,7 @@ const chain=(...m)=>m.reduce(mul);
 // ---- Kamera
 const cam={x:0,y:3,dist:16,yaw:20*D,pitch:13*D,f:2050,cy:1060,shake:0};
 let view=I(),time=0;
-function setCam(o){Object.assign(cam,o);view=chain(T(0,0,-cam.dist),RX(cam.pitch),RY(cam.yaw),T(-cam.x,-cam.y,0))}
+function setCam(o){Object.assign(cam,o);view=chain(T(0,0,-cam.dist),RX(cam.pitch),RY(cam.yaw),T(-cam.x,-cam.y,-(cam.z||0)))}
 function P(p){const q=ap(view,p),z=Math.max(.5,-q[2]),k=cam.f/z;const sh=cam.shake;
  return[W/2+q[0]*k+sh*Math.sin(time*91),cam.cy-q[1]*k+sh*Math.cos(time*77),z]}
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
@@ -65,7 +65,7 @@ function drawChar(id,s){
  const parts=[];const add=(mm,ce,si,col,o={},bias=0)=>parts.push({d:depth(mm,ce)-bias,f:()=>box(mm,ce,si,col,o)});
  [-1,1].forEach((sd,i)=>{
   const lm=chain(m,T(sd*.225,.87,0),RX(ll[i]*D));add(lm,[0,-.36,0],[.43,.76,.46],c.leg);add(lm,[0,-.79,.03],[.45,.16,.54],c.shoe||'#f4f4fa',{},.02);
-  const am=chain(m,T(sd*.64,1.72,0),RZ(sd*4*D),RX(la[i]*D));add(am,[0,-.2,0],[.36,.5,.42],c.shirt);add(am,[0,-.62,0],[.34,.36,.4],c.skin,{},-.01);
+  const am=chain(m,T(sd*.64,1.72,0),RZ(sd*(4+(s.spread||0))*D),RX(la[i]*D));add(am,[0,-.2,0],[.36,.5,.42],c.shirt);add(am,[0,-.62,0],[.34,.36,.4],c.skin,{},-.01);
   if(c.cane&&i==1&&!s.noCane){if(s.heli){const hm=chain(m,T(.0,3.45,0),RY(time*28));add(hm,[0,0,0],[3.2,.12,.16],(c.caneCol||'#8a5a33'),{},.6);add(m,[0,3.2,0],[.09,.6,.09],(c.caneCol||'#8a5a33'),{},.5)}
    else{const cm=chain(am,T(0,-.75,0),RX(-la[i]*D+(s.caneA||0)*D));add(cm,[0,-.05,.32],[.1,1.7,.1],(c.caneCol||'#8a5a33'));add(cm,[0,.8,.2],[.1,.12,.36],(c.caneCol||'#8a5a33'))}}
  });
@@ -106,7 +106,7 @@ function txt(s,x,y,size,fill='#fff',o={}){g.save();g.translate(x,y);g.rotate((o.
  g.strokeStyle=o.stroke||'#1a0b33';g.lineWidth=size*.26;g.strokeText(s,0,size*.05);g.fillStyle=fill;g.fillText(s,0,0);g.restore()}
 function tag(s,col,t){const k=back(t/.3);g.save();g.translate(W/2,330);g.scale(k,k);g.font='900 104px Poppins';const w=g.measureText(s).width+110;g.fillStyle='#1a0b33';g.beginPath();g.roundRect(-w/2-8,-82,w+16,172,44);g.fill();g.fillStyle=col;g.beginPath();g.roundRect(-w/2,-76,w,146,38);g.fill();g.fillStyle='#1a0b33';g.textAlign='center';g.textBaseline='middle';g.fillText(s,0,4);g.restore()}
 function bubble(s,wx,wy,t,o={}){if(t<0)return;const p=P([wx,wy,o.z||0]),k=back(t/.22);g.save();g.font=`800 ${o.size||62}px Poppins`;const ls=s.split('\n'),w=Math.max(...ls.map(l=>g.measureText(l).width))+80,h=ls.length*76+48;
- const x=clamp(p[0],w/2+40,W-w/2-60),y=p[1]-h/2-40;g.translate(x,y);g.scale(k,k);g.fillStyle='#1a0b33';g.beginPath();g.roundRect(-w/2-7,-h/2-7,w+14,h+14,40);g.fill();const tx=clamp(p[0]-x,-w/2+60,w/2-60);
+ const x=clamp(p[0],w/2+40,W-w/2-(o.r||60)),y=p[1]-h/2-40;g.translate(x,y);g.scale(k,k);g.fillStyle='#1a0b33';g.beginPath();g.roundRect(-w/2-7,-h/2-7,w+14,h+14,40);g.fill();const tx=clamp(p[0]-x,-w/2+60,w/2-60);
  g.beginPath();g.moveTo(tx-32,h/2);g.lineTo(tx+32,h/2);g.lineTo(tx,h/2+50);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(-w/2,-h/2,w,h,34);g.fill();g.beginPath();g.moveTo(tx-22,h/2-2);g.lineTo(tx+22,h/2-2);g.lineTo(tx,h/2+36);g.fill();
  g.fillStyle='#1a0b33';g.textAlign='center';g.textBaseline='middle';ls.forEach((l,i)=>g.fillText(l,0,(i-(ls.length-1)/2)*76+3));g.restore()}
 function splash(x,t){if(t<0||t>.9)return;for(let i=0;i<22;i++){const a=rnd(i)*6.28,v=1+rnd(i+5)*2.4,p=P([x+Math.cos(a)*v*t*1.2,Math.max(0,(3+rnd(i+9)*5)*t-9*t*t),Math.sin(a)*v*t*.8+.2]);const s=cam.f/p[2]*(.12+.16*rnd(i+2))*(1-t);g.fillStyle=i%3?'#ff8a1f':'#ffe066';g.fillRect(p[0]-s,p[1]-s,2*s,2*s)}}
@@ -134,3 +134,10 @@ class Items{constructor(){this.l=[]}
 function signText(txts,w,h,col){return{face:()=>{g.fillStyle=col;g.textAlign='center';g.save();g.scale(h/w,1);txts.forEach(([s,y,sz])=>{g.font=`900 ${sz}px Poppins`;g.fillText(s,50*w/h,y)});g.restore()}}}
 function countdown(n,u,y=560){if(u<=0||u>=1)return;const v=Math.ceil(n*(1-u)),f=(n*(1-u))%1;txt(''+v,W/2,y,190,v<=2?'#ff4d5e':'#fff',{k:1+.35*Math.max(0,f-.7)/.3})}
 function puff(p,t,cols,n=20,v=3){if(t<0||t>.9)return;for(let i=0;i<n;i++){const a=rnd(i)*6.28,b=rnd(i+3)*3,q=P([p[0]+Math.cos(a)*v*t*(.4+rnd(i+7)),p[1]+b*t*1.6-3*t*t,p[2]+Math.sin(a)*v*t*.6]),s=cam.f/q[2]*(.1+.15*rnd(i+9))*(1-t/.9);g.fillStyle=cols[i%cols.length];g.fillRect(q[0]-s,q[1]-s,2*s,2*s)}}
+// Rollende Facettenkugel (ab Folge 005): c=Mitte, r=Radius, a=Rollwinkel, col(face,i,j)=Farbe
+function ball(c,r,a,col,n=6){const m=chain(T(...c),RX(a));const ax=[[0,1,2],[1,2,0],[2,0,1]],e=ap(chain(RY(-cam.yaw),RX(-cam.pitch)),[0,0,cam.dist]);e[0]+=cam.x;e[1]+=cam.y;e[2]+=cam.z||0;
+ const nv=(f,u,v)=>{const q=[0,0,0],k=ax[f%3];q[k[0]]=f<3?1:-1;q[k[1]]=Math.tan(u*Math.PI/4);q[k[2]]=Math.tan(v*Math.PI/4);const l=Math.hypot(...q);return q.map(x=>x/l*r)};
+ for(let f=0;f<6;f++)for(let i=0;i<n;i++)for(let j=0;j<n;j++){const w=x=>x/n*2-1,mid=ap(m,nv(f,w(i+.5),w(j+.5))),N=mid.map((x,k)=>(x-c[k])/r);
+  if(N[0]*(e[0]-mid[0])+N[1]*(e[1]-mid[1])+N[2]*(e[2]-mid[2])<-.15*r)continue;
+  poly([[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([x,y])=>P(ap(m,nv(f,w(x),w(y))))),shade(col(f,i,j),.72+.36*(N[0]*L[0]+N[1]*L[1]+N[2]*L[2])))}
+ return m}
