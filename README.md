@@ -30,3 +30,4 @@ Jede Folge braucht gesprochene deutsche Stimmen. In der Episodendatei bei `EP` d
 | 003 | Findest du alle drei? | Suchbild im Park mit Countdown; Oma ist die Statue und von Anfang an zu sehen |
 | 004 | Der Boden verschwindet | Kacheln fallen; Noob fliegt zuerst raus, federt zurück und gewinnt aus Versehen |
 | 005 | Die Riesenkugel | Verfolgungsjagd im Winter bei Polarlicht: Schneekugel frisst alles, Pro klebt fest, Noob läuft obendrauf; Oma stoppt sie blind, drin steckt ihre Wolle, am Ende ein Schal für zwei |
+| 006 | Omas Keksdose | Schleich-Challenge auf dem Kaffeetisch: winzige Spieler, Riesen-Oma schnarcht (Sog und Pusten), Pro tritt auf die Fernbedienung und wird zum Teddy; in der Keksdose ist nur Nähzeug, Oma hat die Kekse längst gegessen |

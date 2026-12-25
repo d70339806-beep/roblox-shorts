@@ -24,6 +24,11 @@ FX.update({'boing':lambda:.4*mix(sw(180,620,.35,'sin',2),.4*sw(360,1240,.3,'sin'
 def roll():
     t=tt(3.0);n=sosfilt(butter(2,[35,260],'band',fs=SR,output='sos'),R.standard_normal(len(t)));return n/np.abs(n).max()*(.7+.3*np.sin(2*np.pi*5*t))*np.minimum(1,t/.05)*np.clip((3-t)/.15,0,1)
 FX.update({'roll':lambda:.45*roll(),'tock':lambda:.9*mix(sw(900,500,.09,'sin',4),nz(.04,1500,6000))})
+def snore(d,lo,hi,f):
+    t=tt(d);n=sosfilt(butter(2,[lo,hi],'band',fs=SR,output='sos'),R.standard_normal(len(t)));n/=np.abs(n).max();return n*(.35+.65*np.maximum(0,np.sin(2*np.pi*f*t))**1.5)*np.sin(np.pi*t/d)**.6
+def tv():
+    t=tt(1.85);return .22*np.tanh(2*sum(np.sin(2*np.pi*f*t*(1+.0*t)) for f in (392,494,587)))*(np.sin(2*np.pi*4*t)>-.6)+.08*R.standard_normal(len(t))
+FX.update({'ein':lambda:.75*snore(.9,120,900,27),'aus':lambda:.6*snore(.9,500,3500,4),'tv':tv,'klick':lambda:.5*nz(.05,1500,7000)})
 fx=np.zeros(N+SR*4)
 for t,k in m['ev']:
     x=FX[k]();i=int(t*SR);fx[i:i+len(x)]+=x
@@ -32,7 +37,7 @@ b=60/m['bpm'];mu=np.zeros(N+SR*4)
 def put(x,t,g):i=int(t*SR);mu[i:i+len(x)]+=x[:max(0,len(mu)-i)]*g
 hz=lambda n:440*2**((n-69)/12)
 kick=sw(150,42,.22,'sin',5);clap=nz(.16,900,5000,6);hat=nz(.05,7000,15000,5)
-prog,mel=[([45,41,48,43],[0,3,7,12,7,3,10,7]),([48,43,45,41],[0,4,7,4,12,7,4,2]),([43,46,41,48],[12,7,3,7,0,7,10,3]),([41,48,43,45],[0,7,12,14,12,7,4,7]),([45,45,41,43],[12,12,7,3,12,10,7,3])][m.get('song',0)%5]
+prog,mel=[([45,41,48,43],[0,3,7,12,7,3,10,7]),([48,43,45,41],[0,4,7,4,12,7,4,2]),([43,46,41,48],[12,7,3,7,0,7,10,3]),([41,48,43,45],[0,7,12,14,12,7,4,7]),([45,45,41,43],[12,12,7,3,12,10,7,3]),([40,40,43,42],[0,3,7,6,3,0,-5,3])][m.get('song',0)%6]
 for k in range(int(m['total']/b)+1):
     t=k*b;root_=prog[(k//4)%4]
     put(kick,t,.75);

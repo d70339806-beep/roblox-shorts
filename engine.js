@@ -42,9 +42,12 @@ function box(m,c,s,col,o={}){
 const depth=(m,c)=>-ap(view,ap(m,c))[2];
 // ---- Figuren (eigene Designs)
 const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+const OPEN={m:.5,look:0}; // Mund (sleep) und Blick (one), ab Folge 006
 const eyes=(mood)=>{ // 100x100 Gesicht
  if(mood=='stone'){[27,73].forEach(x=>R(x-8,32,16,20,'#8d929d'));R(36,72,28,6,'#8d929d');return}
  if(mood=='x'){g.strokeStyle='#2a1a2e';g.lineWidth=7;[[28],[72]].forEach(([x])=>{g.beginPath();g.moveTo(x-9,32);g.lineTo(x+9,52);g.moveTo(x+9,32);g.lineTo(x-9,52);g.stroke()});R(38,72,24,7,'#2a1a2e');return}
+ if(mood=='sleep'||mood=='one'){const st=(x)=>{g.strokeStyle='#2a1a2e';g.lineWidth=5;g.beginPath();g.moveTo(x-10,42);g.quadraticCurveTo(x,51,x+10,42);g.stroke()};st(27);if(mood=='sleep')st(73);else{R(63,31,20,24,'#fff');R(66+OPEN.look,35,11,18,'#2a1a2e')}
+  g.fillStyle='#7a2233';g.beginPath();if(mood=='one'){g.moveTo(26,68);g.lineTo(74,68);g.quadraticCurveTo(50,98,26,68)}else g.ellipse(50,78,7+9*OPEN.m,2+15*OPEN.m,0,0,7);g.fill();return}
  const wide=mood=='scared';[27,73].forEach(x=>{R(x-(wide?12:9),wide?24:30,wide?24:18,wide?34:26,'#fff');R(x-(wide?4:5),wide?34:34,wide?9:12,wide?14:20,'#2a1a2e')});
  g.fillStyle='#7a2233';g.beginPath();
  if(wide)g.ellipse(50,78,13,14,0,0,7);else if(mood=='grin'){g.moveTo(24,66);g.lineTo(76,66);g.quadraticCurveTo(50,102,24,66)}else{g.rect(36,72,28,7)}
@@ -141,3 +144,10 @@ function ball(c,r,a,col,n=6){const m=chain(T(...c),RX(a));const ax=[[0,1,2],[1,2
   if(N[0]*(e[0]-mid[0])+N[1]*(e[1]-mid[1])+N[2]*(e[2]-mid[2])<-.15*r)continue;
   poly([[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([x,y])=>P(ap(m,nv(f,w(x),w(y))))),shade(col(f,i,j),.72+.36*(N[0]*L[0]+N[1]*L[1]+N[2]*L[2])))}
  return m}
+
+// Zylinder und Gliedmassen (ab Folge 006)
+function cyl(m,c,r,h,col,o={}){const n=o.n||18,pt=(i,y)=>P(ap(m,[c[0]+r*Math.cos(i/n*6.2832),c[1]+y,c[2]+r*Math.sin(i/n*6.2832)]));
+ const vis=a=>(a[1][0]-a[0][0])*(a[2][1]-a[0][1])-(a[1][1]-a[0][1])*(a[2][0]-a[0][0])<0;
+ for(let i=0;i<n;i++){const a=[pt(i,-h/2),pt(i,h/2),pt(i+1,h/2),pt(i+1,-h/2)];if(vis(a)){const an=(i+.5)/n*6.2832,k=.8+.3*(Math.cos(an)*L[0]+Math.sin(an)*L[2]);poly(a,shade(o.stripe&&i%2?o.stripe:col,k))}}
+ for(const y of[h/2,-h/2]){const a=[];for(let i=0;i<n;i++)a.push(pt(y>0?-i:i,y));if(vis(a))poly(a,shade(o.top||col,1.03))}}
+function limb(A,B,w,col,o){const d=[0,1,2].map(i=>B[i]-A[i]),l=Math.hypot(...d);box(chain(T(...A),RY(Math.atan2(d[0],d[2])),RX(-Math.asin(d[1]/l))),[0,0,l/2],[w,w,l],col,o)}
