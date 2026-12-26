@@ -31,3 +31,4 @@ Jede Folge braucht gesprochene deutsche Stimmen. In der Episodendatei bei `EP` d
 | 004 | Der Boden verschwindet | Kacheln fallen; Noob fliegt zuerst raus, federt zurück und gewinnt aus Versehen |
 | 005 | Die Riesenkugel | Verfolgungsjagd im Winter bei Polarlicht: Schneekugel frisst alles, Pro klebt fest, Noob läuft obendrauf; Oma stoppt sie blind, drin steckt ihre Wolle, am Ende ein Schal für zwei |
 | 006 | Omas Keksdose | Schleich-Challenge auf dem Kaffeetisch: winzige Spieler, Riesen-Oma schnarcht (Sog und Pusten), Pro tritt auf die Fernbedienung und wird zum Teddy; in der Keksdose ist nur Nähzeug, Oma hat die Kekse längst gegessen |
+| 007 | Omas Becherspiel | Hütchenspiel mit Riesenbechern auf dem Nachtjahrmarkt, Zuschauer raten mit; unter Becher 1 steckt Omas Gebiss, in 2 Schaum, in 3 der Noob; Verlierer Pro muss den Abwasch von Weihnachten machen |
