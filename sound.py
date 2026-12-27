@@ -29,6 +29,10 @@ def snore(d,lo,hi,f):
 def tv():
     t=tt(1.85);return .22*np.tanh(2*sum(np.sin(2*np.pi*f*t*(1+.0*t)) for f in (392,494,587)))*(np.sin(2*np.pi*4*t)>-.6)+.08*R.standard_normal(len(t))
 FX.update({'ein':lambda:.75*snore(.9,120,900,27),'aus':lambda:.6*snore(.9,500,3500,4),'tv':tv,'klick':lambda:.5*nz(.05,1500,7000)})
+def gurgel(d=3.6):
+    t=tt(d);f=150+90*np.sin(2*np.pi*7*t)+70*np.sin(2*np.pi*11.3*t)+160*t/d;n=sosfilt(butter(2,[150,1600],'band',fs=SR,output='sos'),R.standard_normal(len(t)));n/=np.abs(n).max()
+    return (.6*np.sin(2*np.pi*np.cumsum(f)/SR)*np.maximum(0,np.sin(2*np.pi*9*t))+.6*n)*np.minimum(1,t/.3)*np.clip((d-t)/.4,0,1)
+FX.update({'gurgel':lambda:.42*gurgel(),'kurbel':lambda:np.concatenate([.3*nz(.05,1800,7000) for _ in range(14)]),'plopp':lambda:.95*mix(sw(170,1250,.16,'sin',1.5),np.concatenate([np.zeros(int(.13*SR)),.5*nz(.2,300,3000)])),'gischt':lambda:.4*nz(2.0,500,6000,.6)})
 fx=np.zeros(N+SR*4)
 for t,k in m['ev']:
     x=FX[k]();i=int(t*SR);fx[i:i+len(x)]+=x
@@ -37,7 +41,7 @@ b=60/m['bpm'];mu=np.zeros(N+SR*4)
 def put(x,t,g):i=int(t*SR);mu[i:i+len(x)]+=x[:max(0,len(mu)-i)]*g
 hz=lambda n:440*2**((n-69)/12)
 kick=sw(150,42,.22,'sin',5);clap=nz(.16,900,5000,6);hat=nz(.05,7000,15000,5)
-prog,mel=[([45,41,48,43],[0,3,7,12,7,3,10,7]),([48,43,45,41],[0,4,7,4,12,7,4,2]),([43,46,41,48],[12,7,3,7,0,7,10,3]),([41,48,43,45],[0,7,12,14,12,7,4,7]),([45,45,41,43],[12,12,7,3,12,10,7,3]),([40,40,43,42],[0,3,7,6,3,0,-5,3]),([48,43,48,41],[0,7,4,7,12,11,9,7])][m.get("song",0)%7]
+prog,mel=[([45,41,48,43],[0,3,7,12,7,3,10,7]),([48,43,45,41],[0,4,7,4,12,7,4,2]),([43,46,41,48],[12,7,3,7,0,7,10,3]),([41,48,43,45],[0,7,12,14,12,7,4,7]),([45,45,41,43],[12,12,7,3,12,10,7,3]),([40,40,43,42],[0,3,7,6,3,0,-5,3]),([48,43,48,41],[0,7,4,7,12,11,9,7]),([41,41,48,43],[0,4,7,9,12,9,7,4])][m.get("song",0)%8]
 for k in range(int(m['total']/b)+1):
     t=k*b;root_=prog[(k//4)%4]
     put(kick,t,.75);

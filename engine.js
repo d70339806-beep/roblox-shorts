@@ -59,6 +59,7 @@ const CHARS={
  oma:{skin:'#f6cbb0',shirt:'#a56be0',leg:'#5a4a78',arm:'#a56be0',glasses:1,cane:1,hat(b){b([0,2.58,-.05],[.88,.2,.78],'#e9e9f2');b([0,2.3,-.33],[.88,.5,.16],'#e9e9f2');b([0,2.82,-.1],[.42,.32,.42],'#dcdce8')},logo(){[24,50,76].forEach((x,i)=>{g.fillStyle=['#ffd23f','#ff8fc0','#fff'][i];g.beginPath();g.arc(x,i==1?60:42,10,0,7);g.fill()})}},
  kid:{skin:'#e8a878',shirt:'#ffd23f',leg:'#2f8f5b',arm:'#e8a878',hat(b){b([0,2.6,-.02],[.86,.22,.78],'#6b3b1e')},logo(){}},
 };
+// s.bare=0|1: dieser Fuss ist barfuss (ab Folge 008)
 // s: {x,y,z,yaw(deg),flip,roll,run,arms:[l,r],legs:[l,r],mood,sq,cane}
 function drawChar(id,s){
  const c=CHARS[id],k=(s.scale||1)*.9,sq=s.sq||1;
@@ -67,7 +68,7 @@ function drawChar(id,s){
  const la=s.arms||[Math.sin(ph)*w*55,-Math.sin(ph)*w*55],ll=s.legs||[-Math.sin(ph)*w*48,Math.sin(ph)*w*48];
  const parts=[];const add=(mm,ce,si,col,o={},bias=0)=>parts.push({d:depth(mm,ce)-bias,f:()=>box(mm,ce,si,col,o)});
  [-1,1].forEach((sd,i)=>{
-  const lm=chain(m,T(sd*.225,.87,0),RX(ll[i]*D));add(lm,[0,-.36,0],[.43,.76,.46],c.leg);add(lm,[0,-.79,.03],[.45,.16,.54],c.shoe||'#f4f4fa',{},.02);
+  const lm=chain(m,T(sd*.225,.87,0),RX(ll[i]*D));add(lm,[0,-.36,0],[.43,.76,.46],c.leg);add(lm,[0,-.79,.03],s.bare===i?[.4,.14,.5]:[.45,.16,.54],s.bare===i?c.skin:c.shoe||'#f4f4fa',{},.02);
   const am=chain(m,T(sd*.64,1.72,0),RZ(sd*(4+(s.spread||0))*D),RX(la[i]*D));add(am,[0,-.2,0],[.36,.5,.42],c.shirt);add(am,[0,-.62,0],[.34,.36,.4],c.skin,{},-.01);
   if(c.cane&&i==1&&!s.noCane){if(s.heli){const hm=chain(m,T(.0,3.45,0),RY(time*28));add(hm,[0,0,0],[3.2,.12,.16],(c.caneCol||'#8a5a33'),{},.6);add(m,[0,3.2,0],[.09,.6,.09],(c.caneCol||'#8a5a33'),{},.5)}
    else{const cm=chain(am,T(0,-.75,0),RX(-la[i]*D+(s.caneA||0)*D));add(cm,[0,-.05,.32],[.1,1.7,.1],(c.caneCol||'#8a5a33'));add(cm,[0,.8,.2],[.1,.12,.36],(c.caneCol||'#8a5a33'))}}
