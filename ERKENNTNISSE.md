@@ -1,15 +1,16 @@
 # Erkenntnisse (kurz, ohne genaue Kanalzahlen)
-Stand 28.12.2026. Fünf Folgen sind öffentlich (001 bis 005). Alles noch frisch, daher nur Tendenzen.
+Stand 29.12.2026. Sechs Folgen sind öffentlich (001 bis 006). Kleine Zahlen, daher nur Tendenzen.
 
-- 001 (Wettkampf): viele wischen weg, wer bleibt, schaut fast bis zum Ende. Höchster Anteil gesehener Länge.
-- 002 (Knopf, lose Szenen): ähnlich viele wischen weg, Ausstieg deutlich früher, wenigste Likes der ersten vier.
-- 003 (Suchbild zum Mitraten): weniger Wegwischen als 001 und 002 und die meisten Likes. Mitmachen bleibt der stärkste Hinweis.
-- 004 (Boden fällt, Wettkampf): solide. 005 (Verfolgungsjagd, erster Action-Start): nach knapp einem Tag kein auffälliger Sprung, noch wenige Likes. Wegwisch-Werte für beide fehlen noch.
+- 003 (Suchbild): weiter die meisten Likes und der höchste Anteil, der nicht sofort wegwischt.
+- 004 (Boden fällt, eine einfache Regel, immer weniger bleiben übrig): wird im Schnitt länger als einmal ganz geschaut und brachte die meisten neuen Abos. Wert ist noch frisch, erneut prüfen.
+- 001 (Wettkampf): viele wischen weg, wer bleibt, schaut fast bis zum Ende.
+- 002 (lose Szenen ohne klares Ziel): früher Ausstieg, wenig Likes.
+- 005 und 006 (Action-Start, mehr Handlung): Aufrufe normal, bisher eher wenige Likes. Wegwisch-Werte fehlen noch.
 
 ## Was die neuen Folgen anders machen
-- 007 und 008: Mitraten beziehungsweise Wettkampf mit Punktetafel.
-- 009: eine klare Tippfrage ab Sekunde 3, ein einziger Schauplatz und eine sichtbare Uhr, die auf Mitternacht zuläuft. Soll Mitraten (003) und Dranbleiben (001) verbinden.
+- 007 Mitraten, 008 Punktetafel, 009 Tippfrage mit Uhr.
+- 010: eine Frage in Sekunde 0, die ohne Erklärung klar ist, ein Gegenstand, drei Versuche (wie die einfache Regel in 004). Weniger Text als 009. Am Ende steht die Tasche wieder da wie am Anfang.
 
 ## Als Nächstes prüfen
-- Senkt der Action-Start (ab 005) das Wegwischen? Hält der Countdown in 009 länger? Erst nach etwa 48 Stunden bewerten.
-- Benutzte Einstiege: Titelbild (001), Knopf (002), Suchbild (003), Bodenfall (004), Verfolgungsjagd (005), Schnarch-Sog (006), Becher fällt auf Noob (007), Wasserski (008), Karussell am Sekundenzeiger (009).
+- Senkt der Action-Start (ab 005) das Wegwischen? Schlägt die einfache Regel (010) die Folgen mit mehr Handlung?
+- Benutzte Einstiege: Titelbild (001), Knopf (002), Suchbild (003), Bodenfall (004), Verfolgungsjagd (005), Schnarch-Sog (006), Becher fällt auf Noob (007), Wasserski (008), Karussell am Sekundenzeiger (009), Tauziehen mit dem Taschenhenkel (010).
