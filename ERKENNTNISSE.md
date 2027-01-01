@@ -1,6 +1,5 @@
 # Erkenntnisse (kurz, ohne genaue Kanalzahlen)
 Stand 01.01.2027. Neun Folgen sind öffentlich (001 bis 009), 010 bis 012 sind eingeplant, damit sind alle Testtermine belegt. Kleine Zahlen, daher nur Tendenzen.
-
 - 004 (Boden fällt, eine einfache Regel): wird im Schnitt mehr als einmal ganz geschaut, die meisten neuen Abos. Weiter klar vorn.
 - 003 (Suchbild): meiste Likes und höchster Anteil, der nicht sofort wegwischt.
 - 001 (Wettkampf): viele wischen weg, wer bleibt, schaut fast bis zum Ende. 002 (lose Szenen) und 005 (Verfolgungsjagd): früher Ausstieg.
