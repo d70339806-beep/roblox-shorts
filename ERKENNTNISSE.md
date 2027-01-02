@@ -1,10 +1,10 @@
 # Erkenntnisse (kurz, ohne genaue Kanalzahlen)
-Stand 01.01.2027. Neun Folgen sind öffentlich (001 bis 009), 010 bis 012 sind eingeplant, damit sind alle Testtermine belegt. Kleine Zahlen, daher nur Tendenzen.
+Stand 02.01.2027. Zehn Folgen sind öffentlich (001 bis 010), 011 und 012 sind eingeplant, damit sind alle Testtermine belegt. Kleine Zahlen, daher nur Tendenzen.
 - 004 (Boden fällt, eine einfache Regel): wird im Schnitt mehr als einmal ganz geschaut, die meisten neuen Abos. Weiter klar vorn.
 - 003 (Suchbild): meiste Likes und höchster Anteil, der nicht sofort wegwischt.
 - 001 (Wettkampf): viele wischen weg, wer bleibt, schaut fast bis zum Ende. 002 (lose Szenen) und 005 (Verfolgungsjagd): früher Ausstieg.
 - 006 (Schleichen): viele wischen weg, wer bleibt, schaut weit. 007 (Mitraten): gute Likes, aber höchster Anteil, der wegwischt.
-- 008 (Angeln, Punktetafel) bleibt auch am zweiten Tag klar hinten. Grund unbekannt, noch keine Detailwerte. 009 (Silvester-Uhr) startet wieder normal, gute Likes.
+- 008 (Angeln, Punktetafel) bleibt klar hinten, erste Detailwerte: mit Abstand höchster Anteil, der wegwischt (kleine Menge, Grund offen). 009 (Silvester-Uhr): normal, gute Likes. 010 (Tasche heben): erster Tag schwächer als bei den meisten, kaum Likes, noch keine Detailwerte.
 - Die meisten Aufrufe kommen am ersten Tag, danach wächst fast nichts mehr.
 
 ## Was die neuen Folgen anders machen
